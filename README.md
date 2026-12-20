@@ -209,6 +209,10 @@ Patients carry `source` (`LOCAL` / `HMIS`) and `externalRef`. Until the hospital
 - Managed PostgreSQL with daily backups; Redis with persistence (AOF). Servers can be hosted in Pakistan if the client requires data residency.
 - More than one API instance? Add `@socket.io/redis-adapter` so socket events reach clients on every instance (BullMQ is already multi-instance safe).
 
+## Local Docker and Kubernetes demo
+
+Build the API and web images from the repository root with `docker build -f apps\api\Dockerfile -t medicarehub-api:local .` and `docker build -f apps\web\Dockerfile -t medicarehub-web:local .`. The `k8s/` directory contains a separate Kind setup that deliberately injects an invalid database hostname and runs a 64 MiB memory-exhaustion job; see [k8s/README.md](k8s/README.md) for cluster creation, kubeconfig isolation, and cleanup commands. These fault scenarios are for local testing, not production.
+
 ## Integrations still simulated
 
 - **Sehat card eligibility** — `SimulatedEligibilityProvider` (CNIC province rule). Replace it with the programme's API behind `ELIGIBILITY_PROVIDER` when access is granted.

@@ -66,3 +66,20 @@ To remove only this demo cluster, run:
 ```powershell
 kind delete cluster --name medicarehub --kubeconfig .local\kubeconfig
 ```
+
+## Export a kubeconfig for Faultline
+
+The Faultline exporter uses the active `kubectl` context. Point it at this
+demo's isolated kubeconfig before running it:
+
+```powershell
+$env:KUBECONFIG = (Resolve-Path .local\kubeconfig).Path
+kubectl config current-context
+.\scripts\Export-FaultlineKubeconfig.ps1 -MedicareHubAddress 192.168.18.35
+```
+
+Replace the example address with the IPv4 address and API port reachable from
+the Faultline host. The address must also be present in the Kubernetes API
+certificate SANs. The generated credential file defaults to
+`.local\medicarehub-faultline-kubeconfig.yaml`; transfer it securely and do not
+commit it.

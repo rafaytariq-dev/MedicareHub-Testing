@@ -5,7 +5,7 @@ param(
   [string]$MedicareHubAddress,
 
   [ValidateRange(1, 65535)]
-  [int]$ApiPort = 36443,
+  [int]$ApiPort = 36444,
 
   [string]$OutputPath = (Join-Path $PSScriptRoot '..\.local\medicarehub-faultline-kubeconfig.yaml')
 )
